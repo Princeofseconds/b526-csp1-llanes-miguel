@@ -10,11 +10,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ArtistRepositoryImpl implements ArtistRepository {
+
+    // Composition
     private final DbConnection dbConnection;
 
+    // Constructor Injection
     public ArtistRepositoryImpl(DbConnection dbConnection) {
         this.dbConnection = dbConnection;
     }
+
 
     @Override
     public List<Artist> findAllActive() {

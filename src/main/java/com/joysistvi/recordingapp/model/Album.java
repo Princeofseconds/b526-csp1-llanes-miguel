@@ -7,6 +7,8 @@ public class Album {
     private String name;
     private int year;
     private int artistId;
+    private String artistName;
+    private boolean archived;
 
     public Album(String name, int year, int artistId) {
         this.name = name;
@@ -19,6 +21,15 @@ public class Album {
         this.name = name;
         this.year = year;
         this.artistId = artistId;
+    }
+
+    public Album(int id, String name, int year, int artistId, String artistName, boolean archived) {
+        this.id = id;
+        this.name = name;
+        this.year = year;
+        this.artistId = artistId;
+        this.artistName = artistName;
+        this.archived = archived;
     }
 
     public int getId() {
@@ -51,5 +62,21 @@ public class Album {
 
     public void setArtistId(int artistId) {
         this.artistId = artistId;
+    }
+
+    public String getArtistName() {
+        return artistName;
+    }
+
+    public void setArtistName(String artistName) {
+        this.artistName = artistName;
+    }
+
+    public boolean isArchived() {
+        return archived;
+    }
+
+    public void setArchived(boolean archived) {
+        this.archived = archived;
     }
 }
