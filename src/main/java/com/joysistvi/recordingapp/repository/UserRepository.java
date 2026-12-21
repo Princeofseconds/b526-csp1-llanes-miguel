@@ -17,4 +17,6 @@ public interface UserRepository {
     User findById(int id);
     User findByUsername(String username);
     User findByEmail(String email);
+    User findByUsernameIncludingArchived(String username);
+    User findByEmailIncludingArchived(String email);
 }

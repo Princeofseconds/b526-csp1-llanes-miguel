@@ -37,11 +37,11 @@ public class UserServiceImpl implements UserService {
         if (!isValidUserInput(username, rawPassword, email)) {
             return false;
         }
-        if (userRepository.findByUsername(username.trim()) != null) {
+        if (userRepository.findByUsernameIncludingArchived(username.trim()) != null) {
             System.out.println("Validation Error: Username is already taken.");
             return false;
         }
-        if (userRepository.findByEmail(email.trim()) != null) {
+        if (userRepository.findByEmailIncludingArchived(email.trim()) != null) {
             System.out.println("Validation Error: Email is already taken.");
             return false;
         }
@@ -67,12 +67,12 @@ public class UserServiceImpl implements UserService {
             return false;
         }
 
-        User usernameOwner = userRepository.findByUsername(username.trim());
+        User usernameOwner = userRepository.findByUsernameIncludingArchived(username.trim());
         if (usernameOwner != null && usernameOwner.getId() != id) {
             System.out.println("Validation Error: Username is already taken.");
             return false;
         }
-        User emailOwner = userRepository.findByEmail(email.trim());
+        User emailOwner = userRepository.findByEmailIncludingArchived(email.trim());
         if (emailOwner != null && emailOwner.getId() != id) {
             System.out.println("Validation Error: Email is already taken.");
             return false;

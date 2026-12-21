@@ -222,6 +222,37 @@ public class UserRepositoryImpl implements UserRepository {
         return null;
     }
 
+    @Override
+    public User findByUsernameIncludingArchived(String username) {
+        String query = "SELECT id, username, password, email, role, is_archived " +
+                "FROM users WHERE username = ?";
+        return findSingleUserByValue(query, username, "findByUsernameIncludingArchived");
+    }
+
+    @Override
+    public User findByEmailIncludingArchived(String email) {
+        String query = "SELECT id, username, password, email, role, is_archived " +
+                "FROM users WHERE email = ?";
+        return findSingleUserByValue(query, email, "findByEmailIncludingArchived");
+    }
+
+    private User findSingleUserByValue(String query, String value, String operation) {
+        try (Connection conn = dbConnection.connect();
+             PreparedStatement prep = conn.prepareStatement(query)) {
+
+            prep.setString(1, value);
+
+            try (ResultSet rs = prep.executeQuery()) {
+                if (rs.next()) {
+                    return mapUser(rs);
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Repository Error (" + operation + "): " + e.getMessage());
+        }
+        return null;
+    }
+
     private User mapUser(ResultSet rs) throws SQLException {
         return new User(
                 rs.getInt("id"),

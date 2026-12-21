@@ -31,7 +31,9 @@ Console View -> Service -> Repository -> MySQL Database
 ### Authentication and RBAC
 
 - Login with BCrypt password verification
+- `ADMIN` and `USER` accounts both sign in with username and password; the account role decides which dashboard opens
 - Public registration for normal `USER` accounts
+- Registration rejects existing usernames and emails, including archived accounts
 - Role-based dashboards for `ADMIN` and `USER`
 - Logout returns safely to the authentication menu
 - The application exits only from the authentication menu's Exit option
