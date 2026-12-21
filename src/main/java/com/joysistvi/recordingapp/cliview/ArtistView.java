@@ -17,7 +17,8 @@ public class ArtistView {
 
     public void handleMenu() {
         while (true) {
-            System.out.println("\n=== ARTIST MANAGEMENT ===");
+            ConsoleUI.clearScreen();
+            System.out.println("=== ARTIST MANAGEMENT ===");
             System.out.println("1. View All Active Artists");
             System.out.println("2. Create Artist");
             System.out.println("3. Update Artist");
@@ -96,7 +97,7 @@ public class ArtistView {
             return;
         }
 
-        System.out.print("Enter new artist name (press Enter to keep current [" + current.getName() + "]):");
+        System.out.print("Enter new artist name (press Enter to keep current [" + current.getName() + "]): ");
         String name = scanner.nextLine();
 
         if (name.trim().isEmpty()) {

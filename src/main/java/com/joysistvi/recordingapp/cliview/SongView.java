@@ -16,7 +16,8 @@ public class SongView {
 
     public void handleMenu() {
         while (true) {
-            System.out.println("\n=== SONG MANAGEMENT ===");
+            ConsoleUI.clearScreen();
+            System.out.println("=== SONG MANAGEMENT ===");
             System.out.println("1. View All Active Songs");
             System.out.println("2. Create Song");
             System.out.println("3. Update Song");

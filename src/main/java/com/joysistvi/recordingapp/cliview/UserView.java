@@ -16,7 +16,8 @@ public class UserView {
 
     public void handleMenu() {
         while (true) {
-            System.out.println("\n=== USERS MANAGEMENT ===");
+            ConsoleUI.clearScreen();
+            System.out.println("=== USERS MANAGEMENT ===");
             System.out.println("1. View All Active Users");
             System.out.println("2. Create User");
             System.out.println("3. Update User");
@@ -237,8 +238,7 @@ public class UserView {
 
         // Hindi ipapakita ang actual password sa prompt para clean at safe:
         System.out.print("Password (Enter to keep current): ");
-        String rawPassword = scanner.nextLine().trim();
-        String password = rawPassword.isEmpty() ? existingUser.getPassword() : rawPassword;
+        String password = scanner.nextLine().trim();
 
         // Individual parameters ang tinatanggap ng userService.updateUser:
         boolean updated = userService.updateUser(id, username, password, email, role);

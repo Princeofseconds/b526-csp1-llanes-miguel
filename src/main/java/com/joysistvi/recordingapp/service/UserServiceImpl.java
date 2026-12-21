@@ -37,6 +37,14 @@ public class UserServiceImpl implements UserService {
         if (!isValidUserInput(username, rawPassword, email)) {
             return false;
         }
+        if (userRepository.findByUsername(username.trim()) != null) {
+            System.out.println("Validation Error: Username is already taken.");
+            return false;
+        }
+        if (userRepository.findByEmail(email.trim()) != null) {
+            System.out.println("Validation Error: Email is already taken.");
+            return false;
+        }
 
         String hashedPassword = BCrypt.hashpw(rawPassword.trim(), BCrypt.gensalt());
         return userRepository.save(new User(username.trim(), hashedPassword, email.trim()));
@@ -59,8 +67,19 @@ public class UserServiceImpl implements UserService {
             return false;
         }
 
+        User usernameOwner = userRepository.findByUsername(username.trim());
+        if (usernameOwner != null && usernameOwner.getId() != id) {
+            System.out.println("Validation Error: Username is already taken.");
+            return false;
+        }
+        User emailOwner = userRepository.findByEmail(email.trim());
+        if (emailOwner != null && emailOwner.getId() != id) {
+            System.out.println("Validation Error: Email is already taken.");
+            return false;
+        }
+
         String passwordHash = existingUser.getPassword();
-        if (rawPassword != null && !rawPassword.trim().isEmpty() && !rawPassword.equals(existingUser.getPassword())) {
+        if (rawPassword != null && !rawPassword.trim().isEmpty()) {
             if (rawPassword.trim().length() < 6) {
                 System.out.println("Validation Error: Password must be at least 6 characters.");
                 return false;

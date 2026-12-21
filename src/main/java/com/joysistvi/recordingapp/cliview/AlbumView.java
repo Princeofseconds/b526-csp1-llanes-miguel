@@ -16,7 +16,8 @@ public class AlbumView {
 
     public void handleMenu() {
         while (true) {
-            System.out.println("\n=== ALBUM MANAGEMENT ===");
+            ConsoleUI.clearScreen();
+            System.out.println("=== ALBUM MANAGEMENT ===");
             System.out.println("1. View All Active Albums");
             System.out.println("2. Create Album");
             System.out.println("3. Update Album");

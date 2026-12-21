@@ -16,4 +16,5 @@ public interface UserRepository {
     List<User> searchByUsername(String keyword);
     User findById(int id);
     User findByUsername(String username);
+    User findByEmail(String email);
 }
