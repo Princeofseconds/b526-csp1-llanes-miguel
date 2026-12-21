@@ -2,6 +2,17 @@
 
 A Java console application for managing a small recording studio music catalog. It supports role-based access for `ADMIN` and `USER` accounts, full catalog maintenance, soft-delete archiving, search, and personal playlist management.
 
+## Instructor Test Credentials
+
+Import `schema.sql` first, then use these ready-made accounts to test both roles:
+
+| Role | Username | Password |
+|---|---|---|
+| ADMIN | `admin` | `admin123` |
+| USER | `user` | `user123` |
+
+The passwords are stored in the database as BCrypt hashes. Use the plain-text passwords above only when logging in.
+
 ## Overview
 
 The application uses a layered console architecture:
